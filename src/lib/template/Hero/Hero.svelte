@@ -165,7 +165,7 @@
 			effect.paintTitle();
 			effect.convertToParticles();
 			canvasReady = true;
-			schedule(2400);
+			schedule(2300);
 		}
 
 		function moveParticles(event: PointerEvent) {

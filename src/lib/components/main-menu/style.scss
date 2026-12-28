@@ -71,6 +71,7 @@
 			&--open {
 				opacity: 1;
 				pointer-events: auto;
+				transition-duration: 140ms;
 			}
 		}
 
@@ -102,6 +103,7 @@
 			&--open {
 				visibility: visible;
 				transform: translateX(0);
+				transition-duration: 140ms, 0s;
 				transition-delay: 0s;
 			}
 		}

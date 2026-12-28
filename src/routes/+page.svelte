@@ -9,6 +9,7 @@
 	import Work from '$lib/template/work/Work.svelte';
 
 	const url = 'https://guifarias.com.br/';
+	const logo = url + 'android-chrome-512x512.png?v=gf';
 	const image = new URL(portrait, url).href;
 	const profile = {
 		'@context': 'https://schema.org',
@@ -44,9 +45,13 @@
 	<meta property="og:locale" content={english ? 'en_US' : 'pt_BR'} />
 	<meta property="og:title" content={$t('seo.title')} />
 	<meta property="og:description" content={$t('seo.description')} />
-	<meta property="og:image" content={url + 'android-chrome-512x512.png'} />
-	<meta property="og:image:alt" content="Gui Farias" />
+	<meta property="og:image" content={logo} />
+	<meta property="og:image:width" content="512" />
+	<meta property="og:image:height" content="512" />
+	<meta property="og:image:alt" content="GF — Guilherme Farias" />
 	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:image" content={logo} />
+	<meta name="twitter:image:alt" content="GF — Guilherme Farias" />
 	{@html `<script type="application/ld+json">${JSON.stringify(profile)}</script>`}
 </svelte:head>
 

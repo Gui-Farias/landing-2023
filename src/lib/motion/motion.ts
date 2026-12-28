@@ -78,7 +78,7 @@ function wipe(targets: Element | Element[] | null, vars: gsap.TweenVars = {}) {
 		return gsap.from(targets, {
 			x: -24,
 			autoAlpha: 0,
-			duration: 0.8,
+			duration: 0.7,
 			ease: 'expo.out',
 			clearProps: CLEAR,
 			...vars
@@ -91,7 +91,7 @@ function wipe(targets: Element | Element[] | null, vars: gsap.TweenVars = {}) {
 			clipPath: 'inset(-25% -2% -25% -2%)',
 			x: 0,
 			autoAlpha: 1,
-			duration: 1,
+			duration: 0.9,
 			ease: 'expo.out',
 			clearProps: CLEAR,
 			...vars
@@ -107,7 +107,7 @@ function letters(el: HTMLElement | null, vars: gsap.TweenVars = {}) {
 		force3D: false,
 		yPercent: 115,
 		rotate: 8,
-		duration: 0.9,
+		duration: 0.8,
 		ease: 'expo.out',
 		stagger: 0.025,
 		...vars
@@ -119,7 +119,7 @@ function rise(targets: Element[] | Element | null, vars: gsap.TweenVars = {}) {
 	return gsap.from(targets, {
 		y: 32,
 		autoAlpha: 0,
-		duration: 0.8,
+		duration: 0.7,
 		ease: EASE,
 		stagger: 0.1,
 		clearProps: CLEAR,
@@ -134,7 +134,7 @@ function pop(targets: Element[] | null, vars: gsap.TweenVars = {}) {
 		y: 18,
 		scale: 0.6,
 		autoAlpha: 0,
-		duration: 0.6,
+		duration: 0.5,
 		ease: 'back.out(2.2)',
 		stagger: 0.07,
 		clearProps: CLEAR,
@@ -146,14 +146,58 @@ function pop(targets: Element[] | null, vars: gsap.TweenVars = {}) {
 /* Load sequence                                                       */
 /* ------------------------------------------------------------------ */
 
+function assembleLogo(logo: Element) {
+	const tl = gsap.timeline();
+	const glint = one('.logo-glint', logo);
+
+	// Both faces hinge on the vertical seam in the SVG's 614 × 706 viewBox.
+	tl.from(
+		all('.logo-g, .logo-f', logo),
+		{
+			svgOrigin: '307 354',
+			scaleX: 0.04,
+			y: (i) => (i ? -124 : 124),
+			opacity: 0,
+			stagger: 0.09,
+			duration: 0.68,
+			ease: 'power3.inOut',
+			clearProps: 'transform,opacity'
+		},
+		0
+	).from(
+		one('.logo-top', logo),
+		{
+			svgOrigin: '307 178',
+			scaleY: 0.04,
+			y: -120,
+			opacity: 0,
+			duration: 0.54,
+			ease: 'back.out(1.35)',
+			clearProps: 'transform,opacity'
+		},
+		0.38
+	);
+
+	// A single highlight runs up the seam and around the rim as it locks in.
+	if (glint) {
+		tl.fromTo(
+			glint,
+			{ drawSVG: '0% 0%', opacity: 0 },
+			{ drawSVG: '0% 20%', opacity: 0.85, duration: 0.16, ease: 'power1.in' },
+			0.65
+		)
+			.to(glint, { drawSVG: '80% 100%', duration: 0.46, ease: 'none' })
+			.to(glint, { drawSVG: '100% 100%', opacity: 0, duration: 0.16, ease: 'power1.out' });
+	}
+	return tl.duration(tl.duration() - 0.1);
+}
+
 function intro(wide: boolean, canvas: boolean) {
 	const tl = gsap.timeline({ defaults: { ease: EASE } });
 	const hero = one('.hero');
 
 	const logo = one('.header-shell .header__logo');
-	if (logo) {
-		tl.from(logo, { y: -50, rotate: -25, autoAlpha: 0, duration: 0.9, clearProps: CLEAR }, 0);
-	}
+	if (logo) tl.add(assembleLogo(logo), 0);
 
 	const navTargets = wide
 		? all(
@@ -163,7 +207,7 @@ function intro(wide: boolean, canvas: boolean) {
 	if (navTargets.length) {
 		tl.from(
 			navTargets,
-			{ y: -28, autoAlpha: 0, duration: 0.6, stagger: 0.06, clearProps: CLEAR },
+			{ y: -28, autoAlpha: 0, duration: 0.5, stagger: 0.06, clearProps: CLEAR },
 			0.15
 		);
 	}
@@ -178,7 +222,7 @@ function intro(wide: boolean, canvas: boolean) {
 					force3D: false,
 					yPercent: 120,
 					rotate: 10,
-					duration: 1,
+					duration: 0.9,
 					ease: 'expo.out',
 					stagger: 0.035
 				},
@@ -187,12 +231,12 @@ function intro(wide: boolean, canvas: boolean) {
 		}
 
 		const subtitle = one('h2', hero);
-		tl.add(wipe(subtitle, { duration: 1.3 }), canvas ? 1.1 : 0.7);
+		tl.add(wipe(subtitle, { duration: 1.2 }), canvas ? 1.1 : 0.7);
 
 		tl.fromTo(
 			hero,
 			{ '--chip-s': 0, '--chip-r': -120 },
-			{ '--chip-s': 1, '--chip-r': 0, duration: 1.4, ease: 'back.out(1.6)' },
+			{ '--chip-s': 1, '--chip-r': 0, duration: 1.3, ease: 'back.out(1.6)' },
 			0.3
 		);
 	}
@@ -201,7 +245,7 @@ function intro(wide: boolean, canvas: boolean) {
 	if (whatsapp) {
 		tl.from(
 			whatsapp,
-			{ y: 120, scale: 0.5, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.8)', clearProps: CLEAR },
+			{ y: 120, scale: 0.5, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.8)', clearProps: CLEAR },
 			canvas ? 1.6 : 1.1
 		);
 	}
@@ -256,18 +300,18 @@ function about() {
 	if (bio) {
 		const tl = gsap.timeline({ scrollTrigger: onEnter(bio) });
 		if (lite) {
-			tl.from(bio, { y: 40, autoAlpha: 0, duration: 0.9, ease: EASE, clearProps: CLEAR });
+			tl.from(bio, { y: 40, autoAlpha: 0, duration: 0.8, ease: EASE, clearProps: CLEAR });
 		} else {
 			tl.fromTo(
 				bio,
 				{ clipPath: 'inset(0% 100% 0% 0%)', willChange: 'transform' },
-				{ clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', clearProps: CLEAR }
+				{ clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: CLEAR }
 			);
 		}
 		tl.fromTo(
 			one('.bio', bio),
 			{ '--bio-line': 0 },
-			{ '--bio-line': 1, duration: 0.9, ease: 'power2.inOut' },
+			{ '--bio-line': 1, duration: 0.8, ease: 'power2.inOut' },
 			0.5
 		)
 			.add(letters(one('#about-heading', bio)), 0.55)
@@ -278,7 +322,7 @@ function about() {
 	if (photo) {
 		gsap.from(photo, {
 			opacity: 0,
-			duration: 0.8,
+			duration: 0.7,
 			ease: 'power1.out',
 			clearProps: 'opacity',
 			scrollTrigger: onEnter(photo, 'top 85%')
@@ -307,23 +351,23 @@ function skills() {
 			rotate: -75,
 			scale: 0.7,
 			autoAlpha: 0,
-			duration: 1.3,
+			duration: 1.2,
 			ease: 'expo.out',
 			clearProps: CLEAR
 		})
 			.from(
 				all('.skills-wheel__arc', wheel),
-				{ drawSVG: '50% 50%', duration: 0.9, ease: 'power2.inOut', stagger: 0.15 },
+				{ drawSVG: '50% 50%', duration: 0.8, ease: 'power2.inOut', stagger: 0.15 },
 				0.15
 			)
-			.from(all('text', wheel), { autoAlpha: 0, duration: 0.5, stagger: 0.12 }, 0.6)
+			.from(all('text', wheel), { autoAlpha: 0, duration: 0.4, stagger: 0.12 }, 0.6)
 			.from(
 				all('.skills-wheel__icon', wheel),
 				{
 					force3D: false,
 					scale: 0,
 					autoAlpha: 0,
-					duration: 0.45,
+					duration: 0.35,
 					ease: 'back.out(2.5)',
 					stagger: 0.025,
 					clearProps: CLEAR
@@ -338,7 +382,7 @@ function skills() {
 		gsap.from(fills, {
 			scaleX: 0,
 			force3D: false,
-			duration: 1.1,
+			duration: 1,
 			ease: 'power3.inOut',
 			stagger: 0.08,
 			clearProps: 'transform',
@@ -360,7 +404,7 @@ function services() {
 				force3D: false,
 				x: -40,
 				autoAlpha: 0,
-				duration: 0.6,
+				duration: 0.5,
 				ease: EASE,
 				stagger: 0.08,
 				clearProps: CLEAR
@@ -379,7 +423,7 @@ function work() {
 		tl.add(wipe(heading), 0).fromTo(
 			heading,
 			{ '--medal-s': 0, '--medal-r': -160 },
-			{ '--medal-s': 1, '--medal-r': 0, duration: 1.2, ease: 'back.out(1.7)' },
+			{ '--medal-s': 1, '--medal-r': 0, duration: 1.1, ease: 'back.out(1.7)' },
 			0.1
 		);
 		// A slow swing of the medal tied to scroll.
@@ -402,7 +446,7 @@ function work() {
 		const tl = gsap.timeline({ scrollTrigger: onEnter(project, 'top 78%') });
 
 		if (pc && lite) {
-			tl.from(pc, { y: 50, autoAlpha: 0, duration: 0.9, ease: EASE, clearProps: CLEAR }, 0);
+			tl.from(pc, { y: 50, autoAlpha: 0, duration: 0.8, ease: EASE, clearProps: CLEAR }, 0);
 		} else if (pc) {
 			tl.fromTo(
 				pc,
@@ -410,7 +454,7 @@ function work() {
 				{
 					clipPath: 'inset(0% 0% 0% 0%)',
 					scale: 1,
-					duration: 1.2,
+					duration: 1.1,
 					ease: 'expo.inOut',
 					clearProps: 'clipPath'
 				},
@@ -420,7 +464,7 @@ function work() {
 		if (mobile) {
 			tl.from(
 				mobile,
-				{ y: 90, rotate: invert ? -8 : 8, autoAlpha: 0, duration: 1.1, ease: 'expo.out' },
+				{ y: 90, rotate: invert ? -8 : 8, autoAlpha: 0, duration: 1, ease: 'expo.out' },
 				0.45
 			);
 		}
@@ -430,7 +474,7 @@ function work() {
 		);
 
 		const triangles = one('.project__triangles img', project);
-		if (triangles) tl.from(triangles, { autoAlpha: 0, duration: 1 }, 0.8);
+		if (triangles) tl.from(triangles, { autoAlpha: 0, duration: 0.9 }, 0.8);
 
 		// Depth: the phone mock-up travels faster than the desktop one.
 		if (!lite && mobile) {
@@ -481,7 +525,7 @@ function contact() {
 					scale: 0.4,
 					rotate: -25,
 					autoAlpha: 0,
-					duration: 1,
+					duration: 0.9,
 					ease: 'back.out(1.8)',
 					clearProps: CLEAR
 				},
@@ -497,20 +541,7 @@ function footer() {
 
 	const tl = gsap.timeline({ scrollTrigger: onEnter(el, 'top 88%') });
 	const logo = one('.header__logo', el);
-	if (logo) {
-		tl.from(
-			logo,
-			{
-				rotate: -180,
-				scale: 0.3,
-				autoAlpha: 0,
-				duration: 1,
-				ease: 'back.out(1.6)',
-				clearProps: CLEAR
-			},
-			0
-		);
-	}
+	if (logo) tl.add(assembleLogo(logo), 0);
 	tl.add(letters(one('.footer__email a', el), { stagger: 0.018 }), 0.2)
 		.fromTo(
 			one('.footer__email', el),
@@ -518,7 +549,7 @@ function footer() {
 			{
 				'--footer-line-v': 1,
 				'--footer-line-h': 1,
-				duration: 1,
+				duration: 0.9,
 				ease: 'power2.inOut',
 				stagger: 0.2
 			},
@@ -527,7 +558,7 @@ function footer() {
 		.add(rise(one('.footer__copy', el)), 0.8);
 
 	const triangles = one('.footer__triangles img', el);
-	if (triangles) tl.from(triangles, { autoAlpha: 0, duration: 1.2 }, 0.3);
+	if (triangles) tl.from(triangles, { autoAlpha: 0, duration: 1.1 }, 0.3);
 }
 
 /** The decorative triangles spin forever in CSS: pause them while they are off screen. */
@@ -621,7 +652,7 @@ function mobileMenu() {
 			force3D: false,
 			x: 40,
 			autoAlpha: 0,
-			duration: 0.5,
+			duration: 0.4,
 			ease: EASE,
 			stagger: 0.05,
 			delay: 0.08,
