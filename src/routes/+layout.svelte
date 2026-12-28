@@ -20,24 +20,26 @@
 		initialLocale: 'pt'
 	});
 
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
+	import { initMotion } from '$lib/motion/motion';
 
 	onMount(() => {
-		if (!('IntersectionObserver' in window)) return;
+		let stop: (() => void) | undefined;
+		let cancelled = false;
 
-		const observer = new IntersectionObserver((entries) => {
-			for (const entry of entries) {
-				if (entry.isIntersecting) {
-					entry.target.classList.add('revealed');
-					observer.unobserve(entry.target);
-				}
-			}
+		// Wait one tick so components that render after mount (form, skills wheel) exist.
+		tick().then(() => {
+			if (!cancelled) stop = initMotion();
 		});
-		document.querySelectorAll('.reveal-on-scroll').forEach((item) => observer.observe(item));
-		return () => observer.disconnect();
+
+		return () => {
+			cancelled = true;
+			stop?.();
+		};
 	});
 </script>
 
+<div class="scroll-progress" aria-hidden="true"></div>
 <Header />
 
 <main id="main-content" tabindex="-1">

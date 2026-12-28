@@ -14,6 +14,9 @@
 			pointer-events: none;
 			right: 3%;
 			top: -7px;
+			scale: var(--medal-s, 1);
+			rotate: calc((var(--medal-r, 0) + var(--medal-swing, 0)) * 1deg);
+			will-change: rotate, scale;
 		}
 
 		@media only screen and (max-width: 828px) {

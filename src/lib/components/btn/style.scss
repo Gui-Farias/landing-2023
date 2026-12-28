@@ -1,6 +1,7 @@
 @use './hover';
 
 .btn {
+	position: relative;
 	border-radius: 50px 0 50px 0;
 	cursor: pointer;
 	box-sizing: border-box;
@@ -12,12 +13,13 @@
 	text-align: center;
 
 	&-primary {
+		--cta-hover: #1c54b5;
 		background-color: var(--color-secondary);
 		box-shadow: 3px 3px 0 0 var(--color-primary);
 		color: var(--color-light);
 	}
 
-	&:hover {
-		@include hover.motion;
+	&:focus-visible {
+		box-shadow: 0 0 0 3px var(--color-light);
 	}
 }

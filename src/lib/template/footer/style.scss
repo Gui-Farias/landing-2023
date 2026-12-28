@@ -31,6 +31,8 @@
 			margin-inline: auto;
 			top: 25px;
 			width: 2px;
+			scale: 1 var(--footer-line-v, 1);
+			transform-origin: top center;
 
 			@media only screen and (max-width: 768px) {
 				top: 55px;
@@ -46,6 +48,7 @@
 			margin-inline: auto;
 			width: min(300px, 100%);
 			bottom: -162px;
+			scale: var(--footer-line-h, 1) 1;
 
 			@media only screen and (max-width: 768px) {
 				bottom: -126px;

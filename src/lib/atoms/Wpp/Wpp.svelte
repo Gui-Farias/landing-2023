@@ -22,6 +22,7 @@
 
 <style>
 	.floating {
+		--cta-hover: var(--whatsapp-hover);
 		position: fixed;
 		right: calc(1rem + env(safe-area-inset-right, 0px));
 		bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -36,7 +37,7 @@
 		padding: 0.5rem 0.875rem;
 		border: 1px solid var(--theme-accent);
 		border-radius: 2rem;
-		background: var(--theme-surface);
+		background-color: var(--theme-surface);
 		color: var(--theme-text);
 		box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
 		font-weight: 600;
@@ -47,10 +48,6 @@
 		height: 1.75rem;
 		object-fit: contain;
 		filter: var(--theme-icon-filter);
-	}
-
-	.floating:hover {
-		background: var(--whatsapp-hover);
 	}
 
 	.floating:focus-visible {

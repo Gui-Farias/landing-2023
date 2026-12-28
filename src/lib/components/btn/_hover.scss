@@ -1,5 +1,37 @@
-@mixin motion {
-	transform: translateY(-10px);
-	transition: all 0.3s;
-	scale: 1.05;
+.btn,
+a.floating {
+	transition: background-color 180ms ease-out;
+
+	&:focus-visible,
+	&:active {
+		background-color: var(--cta-hover);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			background-color: var(--cta-hover);
+		}
+
+		&:hover::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			pointer-events: none;
+			background: linear-gradient(
+					110deg,
+					transparent 42%,
+					rgb(255 255 255 / 12%) 49%,
+					transparent 56%
+				)
+				100% 0 / 260% 100%;
+			animation: cta-shine 520ms ease-out forwards;
+		}
+	}
+}
+
+@keyframes cta-shine {
+	to {
+		background-position: 0 0;
+	}
 }

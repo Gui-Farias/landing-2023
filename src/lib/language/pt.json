@@ -1,4 +1,8 @@
 {
+	"seo": {
+		"title": "Gui Farias | Criação de Sites e SEO Técnico em São Paulo",
+		"description": "Gui Farias, desenvolvedor web em São Paulo. Criação de sites, lojas virtuais e sistemas web sob medida, com foco em SEO técnico, desempenho e acessibilidade."
+	},
 	"menu": {
 		"about": "Sobre Mim",
 		"navigation": "Navegação principal",
@@ -27,7 +31,8 @@
 		"cv": "Baixar CV",
 		"form": "Enviar no WhatsApp",
 		"site": "Visitar o site de {project}",
-		"play": "Jogar {project}"
+		"play": "Jogar {project}",
+		"portal": "Visitar o portal {project}"
 	},
 	"service": {
 		"title": "Criação de sites e SEO técnico",
@@ -88,19 +93,34 @@
 			"text": "Design e desenvolvimento do site da agência, com portfólio de projetos e serviços de marketing digital."
 		},
 		"octa": {
-			"text": "Site de divulgação para Octa Estudio um estúdio de musica voltado a artistas independentes."
+			"text": "Site de divulgação do Octa Estúdio, um estúdio de música voltado a artistas independentes."
 		},
 		"myhub": {
-			"text": "Aplicação web (PWA) pessoal para organizar arquivos, notas, diagramas, mapa mental e finanças pessoais."
+			"text": "Aplicação web (PWA) pessoal para organizar arquivos, notas, diagramas, mapa mental e finanças pessoais. | Projeto privado"
+		},
+		"joga": {
+			"text": "Portal de jogos online para abrir no navegador e jogar com os amigos, sem instalar nada e sem cadastro obrigatório. Quem cria uma conta guarda favoritos, conquistas e a posição no ranking."
 		},
 		"cidade": {
-			"text": "Jogo online de dedução social com personagens secretos. Um cria a sala e chama os amigos, todos recebem um papel aleatorio e precisam sobreviver na cidade."
+			"text": "Jogo online de dedução social com personagens secretos. Um jogador cria a sala e chama os amigos, todos recebem um papel aleatório e precisam sobreviver na cidade."
 		},
 		"dreamix": {
-			"text": "Jogo de cartas ilustradas online. O narrador da uma pista e escolhe sua carta, todos os outros escolhem uma carta e precisam descobrir qual a do narrador."
+			"text": "Jogo de cartas ilustradas online. O narrador dá uma pista e escolhe sua carta, os outros escolhem as deles e depois precisam descobrir qual é a do narrador."
 		},
 		"rodaroda": {
-			"text": "Roda a roda para descobrir o valor de cada letra e de o seu palpite para descubrir a palavra."
+			"text": "Gire a roda para descobrir o valor de cada letra e dê o seu palpite para descobrir a palavra. Um amigo apresenta e comanda a rodada."
+		},
+		"bomb": {
+			"text": "Arena de bombas online para 2 a 4 jogadores, feita para o teclado. Exploda os blocos, pegue os poderes e seja o último de pé."
+		},
+		"xadrez": {
+			"text": "Xadrez e damas online para dois jogadores. Um cria a sala, manda o link e a partida começa, com relógio, histórico dos lances e revanche."
+		},
+		"pronomes": {
+			"text": "Jogo de palavras em equipe para 4 a 12 jogadores. O mestre dá uma pista e o time precisa achar as palavras certas sem tocar na palavra proibida."
+		},
+		"quemsoueu": {
+			"text": "Todo mundo vê a sua palavra, menos você. Faça perguntas de sim ou não para a mesa e descubra quem você é antes dos outros."
 		}
 	},
 	"footer": {

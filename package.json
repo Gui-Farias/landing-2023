@@ -30,6 +30,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"gsap": "^3.15.1",
 		"sass": "^1.103.1",
 		"svelte-i18n": "^4.0.1"
 	}

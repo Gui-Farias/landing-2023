@@ -28,15 +28,25 @@
 		aspect-ratio: 289 / 311;
 		background: url(../../images/icon-chip.svg) center / contain no-repeat;
 		pointer-events: none;
+		// Animated by GSAP through CSS variables: keep them on the compositor.
+		will-change: translate, rotate, scale;
 	}
 
 	&::before {
 		left: -40px;
 		top: 20vh;
+		translate: calc(var(--chip-a-mx, 0) * 1px)
+			calc((var(--chip-a-y, 0) + var(--chip-a-my, 0)) * 1px);
+		rotate: calc((var(--chip-r, 0) + var(--chip-a-turn, 0)) * 1deg);
+		scale: var(--chip-s, 1);
 	}
 
 	&::after {
 		right: -20px;
 		bottom: 25vh;
+		translate: calc(var(--chip-b-mx, 0) * 1px)
+			calc((var(--chip-b-y, 0) + var(--chip-b-my, 0)) * 1px);
+		rotate: calc((var(--chip-r, 0) * -1 + var(--chip-b-turn, 0)) * 1deg);
+		scale: var(--chip-s, 1);
 	}
 }

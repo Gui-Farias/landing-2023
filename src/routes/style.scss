@@ -125,7 +125,29 @@ a {
 	white-space: nowrap;
 }
 
+html {
+	background: var(--pattern-second);
+}
+
 body {
+	position: relative;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+	overflow-y: scroll;
+	width: 100%;
+	-webkit-font-smoothing: antialiased;
+}
+
+// The hexagon pattern lives on its own compositor layer. Visually identical, but animated
+// content on top of it no longer forces the 15 gradients to be repainted every frame.
+body::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 	background:
 		radial-gradient(
 				64px at calc(100% + calc(64px * 0.866)) 50%,
@@ -161,13 +183,7 @@ body {
 		radial-gradient(64px, var(--pattern-first) 99%, #0000 101%) calc(64px * 0.866) calc(64px / 2)
 			var(--pattern-second);
 	background-size: calc(4 * calc(64px * 0.866)) calc(6 * 64px);
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-	overflow-x: hidden;
-	overflow-y: scroll;
-	width: 100%;
-	-webkit-font-smoothing: antialiased;
+	will-change: transform;
 }
 
 ::selection {
@@ -237,14 +253,61 @@ body {
 	}
 }
 
-.reveal-on-scroll.revealed:not(:focus-within) {
-	animation: reveal-section 450ms ease-out;
+// ---------------------------------------------------------------
+// Motion hooks. Values are driven by src/lib/motion/motion.ts (GSAP);
+// every variable falls back to the resting state, so the page looks
+// identical without JavaScript or with reduced motion.
+// ---------------------------------------------------------------
+@media (prefers-reduced-motion: no-preference) {
+	:root {
+		scroll-behavior: smooth;
+	}
 }
 
-@keyframes reveal-section {
+.scroll-progress {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 140;
+	height: 3px;
+	background: linear-gradient(90deg, var(--color-secondary), var(--theme-accent));
+	transform: scaleX(0);
+	transform-origin: left center;
+	pointer-events: none;
+}
+
+// First-screen elements wait for the intro instead of flashing in and out.
+// app.html removes this class after 3s even if scripts never load.
+.motion-pending {
+	.header-shell .header__logo,
+	.header-shell .nav-main__item,
+	.header-shell .nav-main__controls li,
+	.header-shell .nav-main__controls > button,
+	.nav-main__toggle,
+	.hero > h2,
+	.hero__title,
+	a.floating {
+		visibility: hidden;
+	}
+
+	.hero {
+		--chip-s: 0;
+	}
+}
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+	.header-shell .header__logo {
+		transition: height 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+	}
+
+	.header-shell--scrolled::before {
+		animation: header-bar-in 0.35s ease-out both;
+	}
+}
+
+@keyframes header-bar-in {
 	from {
-		opacity: 0.8;
-		transform: translateY(12px);
+		opacity: 0;
+		translate: 0 -100%;
 	}
 }
 

@@ -58,6 +58,11 @@
 
 		&__image {
 			margin: 0;
+			// Same width the loaded screenshot gives it (max-width 505px), declared up front so the
+			// lazy images reserve their height before loading: no layout shift while scrolling and
+			// menu links land on the right section.
+			width: 505px;
+			min-width: 0;
 		}
 
 		.project__triangles {

@@ -1,4 +1,8 @@
 {
+	"seo": {
+		"title": "Gui Farias | Web Development and Technical SEO in São Paulo",
+		"description": "Gui Farias is a web developer in São Paulo building websites, online stores and custom web apps with a focus on technical SEO, performance and accessibility."
+	},
 	"menu": {
 		"about": "About",
 		"navigation": "Main navigation",
@@ -27,7 +31,8 @@
 		"cv": "Download CV",
 		"form": "Send on WhatsApp",
 		"site": "Visit the website for {project}",
-		"play": "Play {project}"
+		"play": "Play {project}",
+		"portal": "Visit the {project} portal"
 	},
 	"service": {
 		"title": "Website Development and Technical SEO",
@@ -87,19 +92,34 @@
 			"text": "Website design and development for the agency, with a portfolio of projects and digital marketing services."
 		},
 		"octa": {
-			"text": "Promotional website for Octa Estudio, a music studio focused on independent artists."
+			"text": "Promotional website for Octa Estúdio, a music studio focused on independent artists."
 		},
 		"myhub": {
-			"text": "Personal web application (PWA) for organizing files, notes, diagrams, mind maps, and personal finances."
+			"text": "Personal web application (PWA) for organizing files, notes, diagrams, mind maps, and personal finances. | Private project"
+		},
+		"joga": {
+			"text": "Online game portal to open in the browser and play with friends, with nothing to install and no required sign-up. Players who create an account keep their favorites, achievements and ranking position."
 		},
 		"cidade": {
-			"text": "Online social deduction game with secret characters. Create a room and play with friends without registration."
+			"text": "Online social deduction game with secret characters. One player creates the room and invites friends, everyone gets a random role and has to survive in the city."
 		},
 		"dreamix": {
-			"text": "Online illustrated card game. The narrator gives a clue and chooses their card, while everyone else chooses a card and tries to guess the narrator's card."
+			"text": "Online illustrated card game. The narrator gives a clue and picks a card, the others pick theirs and then try to guess which one is the narrator's."
 		},
 		"rodaroda": {
-			"text": "Spin the wheel to discover the value of each letter and give your guess to find out the word."
+			"text": "Spin the wheel to find out the value of each letter and take a guess at the word. A friend hosts and runs the round."
+		},
+		"bomb": {
+			"text": "Online bomb arena for 2 to 4 players, made for the keyboard. Blow up the blocks, grab the power-ups and be the last one standing."
+		},
+		"xadrez": {
+			"text": "Online chess and checkers for two players. One creates the room, sends the link and the match begins, with a clock, move history and rematch."
+		},
+		"pronomes": {
+			"text": "Team word game for 4 to 12 players. The spymaster gives one clue and the team has to find the right words without touching the forbidden one."
+		},
+		"quemsoueu": {
+			"text": "Everyone can see your word except you. Ask the table yes or no questions and find out who you are before the others do."
 		}
 	},
 	"footer": {

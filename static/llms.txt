@@ -1,0 +1,28 @@
+# Gui Farias — Desenvolvedor web em São Paulo
+
+> Portfólio de Guilherme Farias (Gui Farias). Desenvolve sites responsivos, lojas virtuais e sistemas web sob medida para empresas e profissionais, com foco em acessibilidade, desempenho e SEO técnico.
+
+O site reúne serviços, projetos e contato em uma única página, disponível em português e inglês.
+
+## Perfil e serviços
+
+- [Sobre Guilherme Farias](https://guifarias.com.br/#about): Mais de seis anos de experiência em desenvolvimento web, com formação em Front-End Engineering pela FIAP e Análise e Desenvolvimento de Sistemas pela Faculdade Impacta.
+- [Habilidades técnicas](https://guifarias.com.br/#skills-heading): Linguagens, frameworks, bibliotecas e ferramentas usadas no desenvolvimento de interfaces e aplicações web.
+- [Criação de sites e SEO técnico](https://guifarias.com.br/#services): Sites institucionais, landing pages, lojas com integração de pagamentos e logística, sistemas de estoque e vendas, manutenção e otimização para rastreamento e indexação.
+
+## Projetos
+
+- [Portfólio de projetos](https://guifarias.com.br/#work): Interfaces para desktop e celular, incluindo o MyHub, uma aplicação web pessoal para organizar arquivos, notas, diagramas e finanças.
+- [Octa Estúdio](https://octaestudio.com/): Site de um estúdio de música voltado a artistas independentes.
+- [Void Agency](https://voidagency.com.br/): Site de uma agência de marketing digital com serviços e portfólio.
+- [Joga e Joga](https://jogaejoga.com.br/): Portal de jogos online para jogar com os amigos no navegador, sem instalar nada.
+- [Cidade Dorme](https://cidade.jogaejoga.com.br/): Jogo online de dedução social com personagens secretos.
+- [Dreamix](https://dreamix.jogaejoga.com.br/): Jogo de cartas ilustradas em que os participantes interpretam pistas do narrador.
+- [Roda da Galera](https://rodaroda.jogaejoga.com.br/): Jogo de adivinhação de palavras com roleta.
+- [Bomb Arena](https://bomb.jogaejoga.com.br/): Arena de bombas para 2 a 4 jogadores, feita para o teclado.
+- [Pronomes](https://pronomes.jogaejoga.com.br/): Jogo de palavras em equipe em que o mestre dá uma pista para o time.
+- [Quem Sou Eu?](https://quemsoueu.jogaejoga.com.br/): Jogo de perguntas de sim ou não para descobrir a própria palavra.
+
+## Contato
+
+- [Fale com Gui Farias](https://guifarias.com.br/#contact): Formulário para iniciar uma conversa pelo WhatsApp sobre projetos, propostas de trabalho e dúvidas.
